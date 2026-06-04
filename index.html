@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanesha Prescilla</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root{
+    color-scheme: dark;
+    --bg: #f8f4ff;
+    --surface: rgba(255,255,255,0.88);
+    --surface-strong: #ffffff;
+    --primary: #7b2cbf;
+    --primary-dark: #5a189a;
+    --primary-soft: #d9b8ff;
+    --text: #2c172d;
+    --muted: #5f4b66;
+    --shadow: 0 18px 45px rgba(79, 34, 138, 0.12);
+}
+
+body{
+    background: radial-gradient(circle at top, rgba(123,44,191,0.14) 0%, transparent 38%),
+                linear-gradient(180deg, #f8f4ff 0%, #fcfbff 100%);
+    color: var(--text);
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 30px rgba(15, 7, 35, 0.08);
+}
+
+nav .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+}
+
+nav .brand{
+    color: var(--primary);
+    font-size:1rem;
+    font-weight:800;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+    list-style:none;
+}
+
+nav ul li a{
+    color: var(--text);
+    text-decoration:none;
+    font-weight:600;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+nav ul li a:hover{
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+section{
+    padding:130px 24px 80px;
+}
+
+.container{
+    max-width:1180px;
+    margin:0 auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:clamp(2.2rem, 2.4vw, 3.4rem);
+    color: var(--primary);
+}
+
+section + section{
+    margin-top:20px;
+}
+
+.card{
+    background: var(--surface);
+    border: 1px solid rgba(123,44,191,0.12);
+    border-radius:28px;
+    padding:32px;
+    box-shadow: var(--shadow);
+}
+
+.content{
+    display:grid;
+    grid-template-columns: minmax(280px, 320px) 1fr;
+    gap:36px;
+    align-items:center;
+}
+
+.content img{
+    width:100%;
+    height:auto;
+    border-radius:24px;
+    object-fit:cover;
+    box-shadow: 0 20px 40px rgba(123,44,191,0.12);
+}
+
+.text{
+    min-width:0;
+}
+
+.text h2{
+    margin-bottom:16px;
+    color: var(--primary-dark);
+}
+
+.text p{
+    line-height:1.85;
+    color: var(--muted);
+    margin-bottom:22px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow: 0 16px 30px rgba(123,44,191,0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 20px 42px rgba(123,44,191,0.24);
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:20px;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.gallery img:hover{
+    transform: translateY(-6px);
+    filter: saturate(1.08);
+}
+
+.developer{
+    display:grid;
+    justify-items:center;
+    gap:18px;
+    text-align:center;
+}
+
+.developer img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border: 5px solid rgba(123,44,191,0.18);
+    box-shadow: 0 18px 40px rgba(123,44,191,0.16);
+}
+
+.developer p{
+    margin:0;
+    font-size:1rem;
+    color: var(--muted);
+}
+
+.developer a{
+    color: var(--primary);
+    text-decoration:none;
+    font-weight:700;
+}
+
+footer{
+    padding:24px;
+    text-align:center;
+    color:#fff;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+@media (max-width: 900px) {
+    .content{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    nav .nav-inner{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    nav ul{
+        justify-content:flex-start;
+    }
+
+    section{
+        padding:120px 18px 60px;
+    }
+
+    .gallery img{
+        height:220px;
+    }
+}
+
+@media (max-width: 520px) {
+    nav ul{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .card{
+        padding:24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#vanesha" class="brand">Vanesha</a>
+    <ul>
+      <li><a href="#vanesha">Vanesha Prescilla</a></li>
+      <li><a href="#dilan">DILAN 1990</a></li>
+      <li><a href="#sinematografi">Sinematografi</a></li>
+      <li><a href="#developer">Developer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- VANESHA -->
+<section id="vanesha">
+
+<h1>Vanesha Prescilla</h1>
+
+<div class="card">
+<div class="content">
+
+<img src="vanesa.jpeg" alt="Vanesha">
+
+<div class="text">
+
+<h2>SEKILAS:</h2>
+
+<p>
+Alasan kenapa aku mengagumi dia sebenarnya bermula dari sebuah layar lebar.
+Aku pertama kali mengenal sosoknya lewat film Dilan 1990,
+sebuah karya yang pernah sangat fenomenal pada masanya,
+dan bahkan memorinya masih hidup sampai hari ini.
+</p>
+
+<a href="https://id.wikipedia.org/wiki/Vanesha_Prescilla"
+target="_blank" class="btn">
+See More
+</a>
+
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- DILAN -->
+<section id="dilan">
+
+<h1>DILAN 1990</h1>
+
+<div class="card">
+<div class="content">
+
+<img src="dillan1990.jpeg" alt="Poster Dilan 1990">
+
+<div class="text">
+
+<h2>Sinopsis:</h2>
+
+<p>
+Milea siswi baru di Bandung ketemu Dilan,
+anak geng motor yang gombal tapi puitis.
+Awalnya Milea ilfil, lama-lama suka karena
+cara Dilan nyatain sayang unik.
+</p>
+
+<a href="https://id.wikipedia.org/wiki/Dilan_1990"
+target="_blank" class="btn">
+See More
+</a>
+
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- SINEMATOGRAFI -->
+<section id="sinematografi">
+
+<h1>Sinematografi</h1>
+
+<div class="card">
+
+<h2 style="text-align:center;margin-bottom:25px;">
+Film yang Pernah Terlibat
+</h2>
+
+<div class="gallery">
+
+<img src="takingindisini.jpeg">
+
+<img src="dillan1990.jpeg">
+
+<img src="teman.jpeg">
+
+<img src="backstage.jpeg">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVELOPER -->
+<section id="developer">
+
+<h1>DEVELOPER</h1>
+
+<div class="card developer">
+
+<!-- GANTI DENGAN FOTO SENDIRI -->
+<img src="developer.jpeg" alt="Developer">
+
+<p><b>NAMA :</b> Naila Putri Ramadhani</p>
+
+<p><b>Absen :</b> 25</p>
+
+<p>
+<b>About :</b><br>
+Saya mengagumi Vanesha karena dia adalah wanita cerdas
+yang mengejar karier di industri film.
+</p>
+
+<p><b>CONTACT :</b> +62 819-0978-5885</p>
+
+<p>
+<b>Instagram :</b><br>
+
+<a href="https://www.instagram.com/cherrilnayx?igsh=eW1wdWUxaXlzc211"
+target="_blank">
+@cherrilnayx
+</a>
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+created by Naila Putri Ramadhani © 2026
+</footer>
+
+</body>
+</html>
